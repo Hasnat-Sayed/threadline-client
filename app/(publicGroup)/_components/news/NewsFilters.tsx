@@ -9,7 +9,6 @@ import { TagIcon, XIcon } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
 
-// Dropdown-er option gulo. value = "sortBy-sortOrder", backend-e dutoi alada param.
 const SORT_OPTIONS = [
   { label: "Newest first", value: "createdAt-desc" },
   { label: "Oldest first", value: "createdAt-asc" },
@@ -47,7 +46,7 @@ export function NewsFilters() {
     }
 
     tagsTimerRef.current = setTimeout(() => {
-      // "react, prisma , " -> "react,prisma" (faka & space bad)
+      // "react, prisma , " -> "react,prisma"
       const cleaned = value
         .split(",")
         .map((tag) => tag.trim())

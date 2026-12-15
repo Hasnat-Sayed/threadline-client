@@ -2,6 +2,8 @@
 
 import { cookies } from "next/headers";
 
+const PREMIUM_NEWS_PER_PAGE = 6;
+
 export const getPremiumNews = async ({query } : { query?: { [key: string]: string | string[] | undefined } }) => {
 
     // Bad Approach
@@ -39,6 +41,17 @@ export const getPremiumNews = async ({query } : { query?: { [key: string]: strin
     if(typeof query?.sortOrder === "string" && allowedSortOrder.includes(query.sortOrder)){
         params.set("sortOrder", query.sortOrder)
     }
+
+    // ---------- Pagination ----------
+    // URL "?page=2" -> backend "page=2". Shudhu 1, 2, 3... er moto shothik number allow.
+    // ("abc", "-5", "0" hole pathai na -> backend default page 1 dhore)
+    const page = Number(query?.page)
+    if(Number.isInteger(page) && page > 0){
+        params.set("page", String(page))
+    }
+
+    // Protita page-e koyta news (grid-e 3 column, tai 6 = 2 sari)
+    params.set("limit", String(PREMIUM_NEWS_PER_PAGE))
 
     //  /premium?searchTerm=nextjs
      const cookieStore = await cookies();

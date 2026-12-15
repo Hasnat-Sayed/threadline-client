@@ -1,5 +1,13 @@
 export type IPostStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED";
 
+// Backend list API-r shathe ei "meta" pathay (pagination info)
+export type IMeta = {
+    page: number;       // ekhon kon page
+    limit: number;      // protita page-e koyta item
+    total: number;      // mot koyta item
+    totalPages: number; // mot koyta page
+};
+
 export type IAuthor = {
     id: string;
     name: string;

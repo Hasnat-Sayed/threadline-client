@@ -1,6 +1,7 @@
 import { NewsCard } from "@/app/(publicGroup)/_components/news/NewsCard";
 import { IPost } from "@/lib/types";
 import { getPremiumNews } from "../../_actions/getPremiumNews";
+import { NewsPagination } from "./NewsPagination";
 
 export async function PremiumNewsList({
   searchParams,
@@ -25,6 +26,11 @@ export async function PremiumNewsList({
           <NewsCard key={post.id} post={post} />
         ))}
       </div>
+
+      {/* Backend-er meta (page, totalPages...) ar URL query niche pathai */}
+      {result.meta && (
+        <NewsPagination meta={result.meta} query={query} basePath="/premium" />
+      )}
     </div>
   );
 }
