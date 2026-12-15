@@ -4,8 +4,19 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    agentUpgrade: "security",
   },
   cacheComponents: true,
+  images : {
+    remotePatterns:[
+      {
+        hostname: "static.vecteezy.com"
+      },
+      {
+        hostname: "example.com"
+      }
+    ]
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {
