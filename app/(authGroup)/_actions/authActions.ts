@@ -15,6 +15,7 @@ type LoginAndRegisterState = {
 } | null;
 
 export const loginAction = async (
+  redirectTo: string,
   prevState: LoginAndRegisterState,
   formData: FormData,
 ) => {
@@ -48,6 +49,16 @@ export const loginAction = async (
       maxAge: 60 * 60 * 24 * 7,
       sameSite: "lax",
     });
+
+    if (
+      redirectTo &&
+      typeof redirectTo === "string" &&
+      redirectTo.startsWith("/") &&
+      !redirectTo.startsWith("//")
+    ) {
+      redirect(redirectTo);
+    }
+
     const decodedToken = jwt.decode(result.data.accessToken) as JwtPayload;
     if (decodedToken.role === "USER") {
       redirect("/dashboard");

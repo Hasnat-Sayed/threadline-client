@@ -6,6 +6,7 @@ import {
   Bell,
   ChevronDown,
   Command,
+  LayoutDashboard,
   LogOut,
   Settings,
   User,
@@ -23,6 +24,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { logout } from "@/service/logout";
+import { NavbarProps } from "@/lib/types";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -35,36 +37,9 @@ const navItems = [
 
 const userMenuItems = [
   { label: "Profile", icon: User, action: "profile" },
+  { label: "Dashboard", icon: LayoutDashboard, action: "dashboard" },
   { label: "Settings", icon: Settings, action: "settings" },
 ];
-
-type IUser = {
-  success: boolean;
-  message: string;
-  data: {
-    profile: {
-      id: string;
-      name: string;
-      email: string;
-      activeStatus: string;
-      role: string;
-      createdAt: string;
-      updatedAt: string;
-      profile: {
-        id: string;
-        profilePhoto: string;
-        bio: string | null;
-        userId: string;
-        createdAt: string;
-        updatedAt: string;
-      };
-    };
-  };
-};
-
-type NavbarProps = {
-  user: IUser;
-};
 
 export function Navbar({ user }: NavbarProps) {
   const router = useRouter();
@@ -80,6 +55,22 @@ export function Navbar({ user }: NavbarProps) {
     .toUpperCase();
 
   const handleUserMenuAction = async (action: string) => {
+
+     if(action === "dashboard" ){
+      if(user.data.profile.role === "USER"){
+        router.push("/dashboard")
+      }
+      else if(user.data.profile.role === "AUTHOR"){
+        router.push("/author-dashboard")
+      }
+      else if(user.data.profile.role === "ADMIN"){
+        router.push("/admin-dashboard")
+      }
+
+      return;
+    }
+
+
     if (action === "logout") {
       await logout();
       toast.success("User Logged Out Successfully!");
