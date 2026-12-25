@@ -1,6 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { IPost } from "@/lib/types";
-import { MyPostCard } from "./MyPostCard";
+import { MyPostsBrowser } from "./MyPostsBrowser";
 import { getMyPosts } from "../_actions/myPostsActions";
 
 export async function MyPostsList() {
@@ -15,10 +13,6 @@ export async function MyPostsList() {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {result.data.map((post : IPost | any) => (
-        <MyPostCard key={post.id} post={post} />
-      ))}
-    </div>
+    <MyPostsBrowser posts={result.data} />
   );
 }

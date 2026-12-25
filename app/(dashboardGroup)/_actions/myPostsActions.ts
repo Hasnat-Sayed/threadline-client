@@ -36,7 +36,8 @@ export const createPost = async (prevState : PostState, formData : FormData ) =>
         content: formData.get("content"),
         thumbnail: formData.get("thumbnail"),
         tags: parseTags(formData),
-        isPremium: formData.get("isPremium") === "on"
+        isPremium: formData.get("isPremium") === "on",
+        status: formData.get("status") ?? "PUBLISHED"
     }
 
     // const cookieStore = await cookies();
@@ -134,7 +135,8 @@ export const updatePost = async (postId: string, prevState : PostState, formData
         content: formData.get("content") ?? "",
         thumbnail: formData.get("thumbnail") ?? "",
         tags: parseTags(formData),
-        isPremium: formData.get("isPremium") === "on"
+        isPremium: formData.get("isPremium") === "on",
+        status: formData.get("status") ?? "PUBLISHED"
     }
 
     // const cookieStore = await cookies();

@@ -56,13 +56,13 @@ export function PostFormDialog({ mode, post }: PostFormDialogProps) {
                     )
                 }
             </DialogTrigger>
-            <DialogContent className="max-w-lg">
+            <DialogContent className="max-h-[90vh] max-w-lg overflow-y-auto">
                 <DialogHeader>
                     <DialogTitle>
                         {mode === "edit" ? "Edit Post" : "Create Post"}
                     </DialogTitle>
                 </DialogHeader>
-                <form action={formAction} className="space-y-4">
+                <form action={formAction} className="min-w-0 space-y-4">
                     <div className="space-y-2">
                         <Label htmlFor="title">Title</Label>
                         <Input id="title" name="title" defaultValue={post?.title} required />
@@ -74,7 +74,7 @@ export function PostFormDialog({ mode, post }: PostFormDialogProps) {
                             name="content"
                             defaultValue={post?.content}
                             required
-                            className="min-h-32"
+                            className="max-h-64 min-h-32"
                         />
                     </div>
                     <div className="space-y-2">
@@ -94,6 +94,19 @@ export function PostFormDialog({ mode, post }: PostFormDialogProps) {
                             defaultValue={post?.tags?.join(", ")}
                             placeholder="tech, sports"
                         />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="status">Status</Label>
+                        <select
+                            id="status"
+                            name="status"
+                            defaultValue={post?.status ?? "PUBLISHED"}
+                            className="h-9 w-full rounded-3xl border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                            <option value="PUBLISHED">Published</option>
+                            <option value="DRAFT">Draft</option>
+                            <option value="ARCHIVED">Archived</option>
+                        </select>
                     </div>
                     <Label className="flex items-center gap-2">
                         <Checkbox name="isPremium" defaultChecked={post?.isPremium} />
