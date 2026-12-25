@@ -5,13 +5,11 @@ import {
   SidebarContent,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem
 } from "@/components/ui/sidebar";
 import { ISidebarItem, NavbarProps } from "@/lib/types";
-import { Newspaper } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { sidebarMenuItems } from "../_config/sidebarMenuItems";
@@ -36,11 +34,14 @@ export default function DashboardSidebar({user} : NavbarProps) {
 
   let navItems : ISidebarItem[]  = [];
 
-  if(user.data.profile.role === "USER"){
+  // getMe() fail korle user.data thake na, tai ?. diye crash atkai
+  const role = user.data?.profile?.role;
+
+  if(role === "USER"){
     navItems=sidebarMenuItems.USER
-  }else if (user.data.profile.role === "AUTHOR") {
+  }else if (role === "AUTHOR") {
      navItems = sidebarMenuItems.AUTHOR;
-  }else if (user.data.profile.role === "ADMIN") {
+  }else if (role === "ADMIN") {
      navItems = sidebarMenuItems.ADMIN;
   }
 

@@ -14,13 +14,20 @@ type PostState = {
     data: Record<string, any>
 }
 
+// "react,prisma , " -> ["react", "prisma"]
+const parseTags = (formData : FormData) =>
+    String(formData.get("tags") ?? "")
+        .split(",")
+        .map((tag) => tag.trim())
+        .filter(Boolean)
+
 export const createPost = async (prevState : PostState, formData : FormData ) =>{
   
     console.log({
         title : formData.get("title"),
         content : formData.get("content"),
         thumbnail : formData.get("thumbnail"),
-        tags : (formData.get("tags") as string).split(", "),
+        tags : parseTags(formData),
         isPremium : formData.get("isPremium") === "on"
     });
 
@@ -28,7 +35,7 @@ export const createPost = async (prevState : PostState, formData : FormData ) =>
         title: formData.get("title"),
         content: formData.get("content"),
         thumbnail: formData.get("thumbnail"),
-        tags: (formData.get("tags") as string).split(", "),
+        tags: parseTags(formData),
         isPremium: formData.get("isPremium") === "on"
     }
 
@@ -94,13 +101,13 @@ export const createPost = async (prevState : PostState, formData : FormData ) =>
         })
     }
 
-    if(result.success && result.data.isPremium){
+    // Edit-e post premium <-> public bodlate pare, tai dui list-i refresh kori
+    if(result.success){
         revalidateTag("premium-posts", {
             expire : 0
         })
-    }else{
         revalidateTag("public-posts", {
-            expire:0
+            expire : 0
         })
     }
 
@@ -118,7 +125,7 @@ export const updatePost = async (postId: string, prevState : PostState, formData
         title : formData.get("title"),
         content : formData.get("content"),
         thumbnail : formData.get("thumbnail"),
-        tags : (formData.get("tags") as string).split(", "),
+        tags : parseTags(formData),
         isPremium : formData.get("isPremium") === "on"
     });
 
@@ -126,7 +133,7 @@ export const updatePost = async (postId: string, prevState : PostState, formData
         title: formData.get("title") ?? "",
         content: formData.get("content") ?? "",
         thumbnail: formData.get("thumbnail") ?? "",
-        tags: (formData.get("tags") as string).split(", ") ?? "",
+        tags: parseTags(formData),
         isPremium: formData.get("isPremium") === "on"
     }
 
@@ -191,13 +198,13 @@ export const updatePost = async (postId: string, prevState : PostState, formData
         })
     }
 
-    if(result.success && result.data.isPremium){
+    // Edit-e post premium <-> public bodlate pare, tai dui list-i refresh kori
+    if(result.success){
         revalidateTag("premium-posts", {
             expire : 0
         })
-    }else{
         revalidateTag("public-posts", {
-            expire:0
+            expire : 0
         })
     }
 

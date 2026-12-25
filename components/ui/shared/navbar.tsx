@@ -8,7 +8,6 @@ import {
   Command,
   LayoutDashboard,
   LogOut,
-  Settings,
   User,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -28,9 +27,6 @@ import { NavbarProps } from "@/lib/types";
 
 const navItems = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Contact", href: "/contact" },
   { label: "News", href: "/news" },
   { label: "Premium", href: "/premium" },
 ];
@@ -38,7 +34,6 @@ const navItems = [
 const userMenuItems = [
   { label: "Profile", icon: User, action: "profile" },
   { label: "Dashboard", icon: LayoutDashboard, action: "dashboard" },
-  { label: "Settings", icon: Settings, action: "settings" },
 ];
 
 export function Navbar({ user }: NavbarProps) {
@@ -54,7 +49,17 @@ export function Navbar({ user }: NavbarProps) {
     .join("")
     .toUpperCase();
 
+  // Profile page ekhon shudhu USER-er dashboard-e ache
+  const visibleMenuItems = userMenuItems.filter(
+    (item) => item.action !== "profile" || user.data?.profile.role === "USER",
+  );
+
   const handleUserMenuAction = async (action: string) => {
+
+    if (action === "profile") {
+      router.push("/dashboard/profile");
+      return;
+    }
 
      if(action === "dashboard" ){
       if(user.data.profile.role === "USER"){
@@ -162,7 +167,7 @@ export function Navbar({ user }: NavbarProps) {
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   <DropdownMenuGroup>
-                    {userMenuItems.map((item) => {
+                    {visibleMenuItems.map((item) => {
                       const Icon = item.icon;
                       return (
                         <DropdownMenuItem
