@@ -9,7 +9,7 @@ import { getSubscriptionStatus } from "./app/(publicGroup)/_actions/getSubscript
 
 const AUTH_ROUTES = ["/login", "/register"];
 // const PUBLIC_ROUTES = ["/", "/news", "/login", "/register"]
-const PUBLIC_ROUTES = ["/", "/news"];
+const PUBLIC_ROUTES = ["/", "/news", "/about", "/authors", "/topics"];
 
 export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
@@ -106,7 +106,7 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL("/not-found", request.url));
   }
 
-  if (pathname === "/premium") {
+  if (pathname === "/premium" || pathname.startsWith("/premium/")) {
     const subscriptionStatus = await getSubscriptionStatus();
 
     const isActive = Boolean(
