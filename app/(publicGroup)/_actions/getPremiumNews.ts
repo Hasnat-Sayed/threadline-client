@@ -53,6 +53,9 @@ export const getPremiumNews = async ({query } : { query?: { [key: string]: strin
     // Protita page-e koyta news (grid-e 3 column, tai 6 = 2 sari)
     params.set("limit", String(PREMIUM_NEWS_PER_PAGE))
 
+    // Draft ba archived premium post jeno list-e na ashe
+    params.set("status", "PUBLISHED")
+
     //  /premium?searchTerm=nextjs
      const cookieStore = await cookies();
     

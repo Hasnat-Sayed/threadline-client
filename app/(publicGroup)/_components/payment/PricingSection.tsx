@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/formatDate";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckIcon } from "lucide-react";
@@ -19,7 +20,7 @@ export async function PricingSection() {
         </CardTitle>
         <CardDescription>
           {isActive && statusResult.data?.currentPeriodEnd
-            ? `Renews on ${new Date(statusResult.data.currentPeriodEnd).toLocaleDateString()}`
+            ? `Renews on ${formatDate(statusResult.data.currentPeriodEnd)}`
             : "Unlock every premium story, cancel anytime."}
         </CardDescription>
       </CardHeader>

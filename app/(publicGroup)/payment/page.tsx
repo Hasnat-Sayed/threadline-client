@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import { PricingSection } from "../_components/payment/PricingSection";
 import { PricingSectionLoader } from "../_components/payment/PricingSectionLoader";
 
+export const metadata = { title: "Go Premium" };
+
 const PaymentPage = () => {
     return (
         <div className="mx-auto max-w-3xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">

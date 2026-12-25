@@ -3,6 +3,9 @@ import { NewsSkeleton } from "../_components/news/NewsSkeleton";
 import { PremiumNewsList } from "../_components/news/PremiumNewsList";
 import { NewsSearchBar } from "../_components/news/NewsSearchBar";
 import { NewsFilters } from "../_components/news/NewsFilters";
+
+export const metadata = { title: "Premium News" };
+
 const PremiumPage = async ({
   searchParams,
 }: {
