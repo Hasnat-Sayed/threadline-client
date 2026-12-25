@@ -1,9 +1,9 @@
-import React from 'react'
+import { ProfileView } from "../../_components/ProfileView";
+
+export const metadata = { title: "My Profile" };
 
 const UserProfilePage = () => {
-  return (
-    <div>UserProfilePage</div>
-  )
-}
+  return <ProfileView />;
+};
 
-export default UserProfilePage
+export default UserProfilePage;

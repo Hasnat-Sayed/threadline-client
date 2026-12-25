@@ -1,5 +1,5 @@
 import { ISidebarItem } from "@/lib/types";
-import { FileText, LayoutDashboard } from "lucide-react";
+import { FileText, LayoutDashboard, User } from "lucide-react";
 
 export const ADMIN_SIDEBAR_ITEMS: ISidebarItem[] = [
     {
@@ -11,5 +11,10 @@ export const ADMIN_SIDEBAR_ITEMS: ISidebarItem[] = [
         label : "My Posts",
         href : "/admin-dashboard/my-posts",
         icon : FileText
+    },
+    {
+        label : "My Profile",
+        href : "/admin-dashboard/profile",
+        icon : User
     },
 ]
