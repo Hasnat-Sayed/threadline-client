@@ -4,6 +4,8 @@ import { NewsSearchBar } from "../_components/news/NewsSearchBar";
 import { NewsSkeleton } from "../_components/news/NewsSkeleton";
 import { PublicNewsList } from "../_components/news/PublicNewsList";
 
+export const metadata = { title: "News" };
+
 const NewsPage = async ({
   searchParams,
 }: {
