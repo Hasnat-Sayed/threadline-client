@@ -24,10 +24,12 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { logout } from "@/service/logout";
 import { NavbarProps } from "@/lib/types";
+import { ThemeToggle } from "./theme-toggle";
 
 const navItems = [
   { label: "Home", href: "/" },
   { label: "News", href: "/news" },
+  { label: "Topics", href: "/topics" },
   { label: "Premium", href: "/premium" },
 ];
 
@@ -49,15 +51,13 @@ export function Navbar({ user }: NavbarProps) {
     .join("")
     .toUpperCase();
 
-  // Profile page ekhon shudhu USER-er dashboard-e ache
-  const visibleMenuItems = userMenuItems.filter(
-    (item) => item.action !== "profile" || user.data?.profile.role === "USER",
-  );
-
   const handleUserMenuAction = async (action: string) => {
 
     if (action === "profile") {
-      router.push("/dashboard/profile");
+      const role = user.data.profile.role;
+      if (role === "AUTHOR") router.push("/author-dashboard/profile");
+      else if (role === "ADMIN") router.push("/admin-dashboard/profile");
+      else router.push("/dashboard/profile");
       return;
     }
 
@@ -85,12 +85,12 @@ export function Navbar({ user }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 px-4 sm:px-6 md:h-16 md:flex-nowrap lg:px-8">
         {/* Logo */}
         <Link
           href="/"
           aria-label="NextJs Press home"
-          className="flex shrink-0 items-center gap-2.5"
+          className="flex h-16 shrink-0 items-center gap-2.5"
         >
           <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <Command aria-hidden="true" className="size-4" />
@@ -100,10 +100,10 @@ export function Navbar({ user }: NavbarProps) {
           </span>
         </Link>
 
-        {/* Nav Links */}
+        {/* Nav Links: mobile-e alada line-e, md theke logo-r pashe */}
         <nav
           aria-label="Main navigation"
-          className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
+          className="order-last -mx-2 flex w-full items-center gap-1 pb-2 md:order-none md:mx-0 md:w-auto md:flex-1 md:pb-0"
         >
           {navItems.map((item) => {
             const active = pathname === item.href;
@@ -125,13 +125,14 @@ export function Navbar({ user }: NavbarProps) {
         </nav>
 
         {/* Right side */}
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-2">
+          <ThemeToggle />
           {user.success ? (
             <>
               <button
                 type="button"
                 aria-label="Notifications"
-                className="relative inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="relative hidden size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:inline-flex"
               >
                 <Bell aria-hidden="true" className="size-4.5" />
                 <span className="absolute right-2 top-2 size-1.5 rounded-full bg-primary" />
@@ -167,7 +168,7 @@ export function Navbar({ user }: NavbarProps) {
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   <DropdownMenuGroup>
-                    {visibleMenuItems.map((item) => {
+                    {userMenuItems.map((item) => {
                       const Icon = item.icon;
                       return (
                         <DropdownMenuItem

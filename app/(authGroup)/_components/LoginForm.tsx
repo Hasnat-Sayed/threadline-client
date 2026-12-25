@@ -46,7 +46,7 @@ const LoginForm = () => {
         <Button type="submit">{pending ? "Submitting..." : "Login"}</Button>
       </Card>
 
-      <p className="text-center text-sm text-gray-500">
+      <p className="text-center text-sm text-muted-foreground">
         No account?{" "}
         <Link href="/register" className="text-primary underline">
           Register

@@ -1,4 +1,5 @@
 
+import { Footer } from "@/components/ui/shared/footer";
 import { Navbar } from "@/components/ui/shared/navbar";
 import { getMe } from "@/service/getMe";
 
@@ -11,9 +12,10 @@ const PublicGroupLayout = async (
 ) => {
     const user = await getMe();
   return (
-    <div>
+    <div className="flex min-h-screen flex-col">
       <Navbar user={user}/>
-      {children}
+      <main className="flex-1">{children}</main>
+      <Footer />
     </div>
   )
 }

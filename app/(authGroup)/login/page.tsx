@@ -1,5 +1,7 @@
 import LoginForm from "../_components/LoginForm";
 
+export const metadata = { title: "Login" };
+
 export default function LoginPage() {
   return (
     <>
@@ -9,7 +11,7 @@ export default function LoginPage() {
           {/* FORM GENERIC TEXTS */}
           <div className="space-y-2 text-center">
             <h1 className="text-3xl font-bold">Welcome Back!</h1>
-            <p className="text-gray-500">
+            <p className="text-muted-foreground">
               Enter your credentials to access your account
             </p>
           </div>
