@@ -46,6 +46,30 @@ export default function DashboardSidebar({user} : NavbarProps) {
   }
 
   return (
+    <>
+    {/* Mobile: chhoto screen-e sidebar-er bodole uporer tab */}
+    <nav
+      aria-label="Dashboard"
+      className="flex gap-1 overflow-x-auto border-b px-4 py-2 md:hidden"
+    >
+      {navItems.map((item) => (
+        <Link
+          key={item.href}
+          href={item.href}
+          aria-current={pathname === item.href ? "page" : undefined}
+          className={`flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap ${
+            pathname === item.href
+              ? "bg-secondary text-foreground"
+              : "text-muted-foreground"
+          }`}
+        >
+          <item.icon className="size-4" />
+          {item.label}
+        </Link>
+      ))}
+    </nav>
+
+    <div className="hidden md:block">
     <Sidebar
       collapsible="none"
       className=" h-[calc(100svh-0rem)] border-r border-sidebar-border"
@@ -86,5 +110,7 @@ export default function DashboardSidebar({user} : NavbarProps) {
         </SidebarGroup>
       </SidebarContent>
     </Sidebar>
+    </div>
+    </>
   );
 }

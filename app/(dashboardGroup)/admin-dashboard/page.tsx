@@ -1,12 +1,22 @@
-import React from 'react'
+import { Suspense } from "react";
+import { DashboardSkeleton } from "../_components/DashboardSkeleton";
+import { AdminOverview } from "../_components/AdminOverview";
 
-const AdminDashboardPage
- = () => {
+export const metadata = { title: "Admin Dashboard" };
+
+const AdminDashboardPage = () => {
   return (
-    <div>AdminDashboardPage
-        
-    </div>
-  )
-}
+    <div className="mx-auto max-w-7xl space-y-6 px-4 py-10 sm:px-6 lg:px-8">
+      <div>
+        <h1 className="text-2xl font-semibold">Admin Dashboard</h1>
+        <p className="text-sm text-muted-foreground">Posts, views and comments across the whole site.</p>
+      </div>
 
-export default AdminDashboardPage
+      <Suspense fallback={<DashboardSkeleton />}>
+        <AdminOverview />
+      </Suspense>
+    </div>
+  );
+};
+
+export default AdminDashboardPage;

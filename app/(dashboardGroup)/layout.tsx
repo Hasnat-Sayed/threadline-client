@@ -10,7 +10,7 @@ const DashboardLayout = async ({ children }: { children: React.ReactNode }) => {
     <div className="min-h-screen flex flex-col">
       <Navbar user={user} />
       <SidebarProvider>
-        <div className="flex flex-1">
+        <div className="flex min-w-0 flex-1 flex-col md:flex-row">
           <DashboardSidebar user={user} />
           <main className="flex-1 min-w-0">{children}</main>
         </div>
