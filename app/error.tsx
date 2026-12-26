@@ -1,13 +1,14 @@
 "use client"; // Error boundaries must be Client Components
 
+import { Button } from "@/components/ui/button";
 import { useEffect } from "react";
 
 export default function Error({
   error,
-  unstable_retry,
+  retry,
 }: {
   error: Error & { digest?: string };
-  unstable_retry: () => void;
+  retry: () => void;
 }) {
   useEffect(() => {
     // Log the error to an error reporting service
@@ -15,16 +16,12 @@ export default function Error({
   }, [error]);
 
   return (
-    <div>
-      <h2>Something went wrong!</h2>
-      <button
-        onClick={
-          // Attempt to recover by re-fetching and re-rendering the segment
-          () => unstable_retry()
-        }
-      >
-        Try again
-      </button>
+    <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-4 text-center">
+      <h1 className="text-2xl font-semibold">Something went wrong</h1>
+      <p className="text-muted-foreground">
+        We couldn&apos;t load this page. Please try again.
+      </p>
+      <Button onClick={() => retry()}>Try again</Button>
     </div>
   );
 }
