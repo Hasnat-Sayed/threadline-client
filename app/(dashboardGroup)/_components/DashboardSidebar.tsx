@@ -34,7 +34,7 @@ export default function DashboardSidebar({user} : NavbarProps) {
 
   let navItems : ISidebarItem[]  = [];
 
-  // getMe() fail korle user.data thake na, tai ?. diye crash atkai
+  // When getMe() fails there is no user.data, so ?. prevents a crash
   const role = user.data?.profile?.role;
 
   if(role === "USER"){
@@ -47,10 +47,10 @@ export default function DashboardSidebar({user} : NavbarProps) {
 
   return (
     <>
-    {/* Mobile: chhoto screen-e sidebar-er bodole uporer tab */}
+    {/* Phones: tabs on top instead of the sidebar */}
     <nav
       aria-label="Dashboard"
-      className="flex gap-1 overflow-x-auto border-b px-4 py-2 md:hidden"
+      className="flex gap-1 overflow-x-auto border-b px-4 py-2 [scrollbar-width:none] md:hidden"
     >
       {navItems.map((item) => (
         <Link
@@ -69,27 +69,14 @@ export default function DashboardSidebar({user} : NavbarProps) {
       ))}
     </nav>
 
-    <div className="hidden md:block">
+    {/* The border is on this div, so the line runs down the whole page */}
+    <div className="hidden w-56 shrink-0 border-r pr-4 md:block lg:pr-6">
     <Sidebar
       collapsible="none"
-      className=" h-[calc(100svh-0rem)] border-r border-sidebar-border"
+      className="sticky top-16 h-auto w-full bg-transparent pt-10"
     >
-      {/* <SidebarHeader>
-        <div className="flex items-center gap-2 px-2 py-1.5">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
-            <Newspaper className="h-4 w-4" />
-          </div>
-          <div className="flex flex-col leading-tight">
-           
-            <span className="text-xs text-sidebar-foreground/70">
-              Dashboard
-            </span>
-          </div>
-        </div>
-      </SidebarHeader> */}
-
       <SidebarContent>
-        <SidebarGroup>
+        <SidebarGroup className="p-0">
           <SidebarGroupContent>
             <SidebarMenu>
               {navItems.map((item) => (

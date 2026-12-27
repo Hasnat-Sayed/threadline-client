@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getMe } from "@/service/getMe";
 import { Suspense } from "react";
 import { ProfileForm } from "./ProfileForm";
+import { ProfileSkeleton } from "./ProfileSkeleton";
 
 async function ProfileDetails() {
   const result = await getMe();
@@ -18,7 +19,7 @@ async function ProfileDetails() {
   }
 
   const user = result.data.profile;
-  // Purono data-te URL chhara onno text-o thakte pare, segulo bad
+  // Old data can hold text that is not a URL, so skip it
   const savedPhoto = user.profile?.profilePhoto ?? "";
   const photo = /^https?:\/\//.test(savedPhoto) ? savedPhoto : "";
   const bio = user.profile?.bio ?? "";
@@ -56,21 +57,22 @@ async function ProfileDetails() {
   );
 }
 
-// USER, AUTHOR ar ADMIN tin jon-er profile page-ei eta use hoy
+// Used on the profile page of USER, AUTHOR and ADMIN.
+// The outer div matches the other dashboard pages, the inner one keeps the form narrow.
 export function ProfileView() {
   return (
-    <div className="mx-auto max-w-2xl space-y-6 px-4 py-10 sm:px-6 lg:px-8">
-      <div>
-        <h1 className="text-2xl font-semibold">My Profile</h1>
-        <p className="text-sm text-muted-foreground">
-          View and update your account details.
-        </p>
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="max-w-2xl space-y-6">
+        <div>
+          <h1 className="text-2xl font-semibold">My Profile</h1>
+          <p className="text-sm text-muted-foreground">
+            View and update your account details.
+          </p>
+        </div>
+        <Suspense fallback={<ProfileSkeleton />}>
+          <ProfileDetails />
+        </Suspense>
       </div>
-      <Suspense
-        fallback={<div className="h-96 animate-pulse rounded-2xl bg-muted" />}
-      >
-        <ProfileDetails />
-      </Suspense>
     </div>
   );
 }
