@@ -240,7 +240,7 @@ export const getMyPosts = async () => {
 
     cache: "force-cache",
     next: {
-      revalidate: 60 * 60 * 24, // 1day
+      revalidate: 60, // 1 minute, so views and comments stay up to date
       tags: ["my-posts"],
     },
   });

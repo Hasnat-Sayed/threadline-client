@@ -32,6 +32,22 @@ export type IComment = {
     updatedAt: string;
 };
 
+// "My Comments" API also sends a small part of the post
+export type IMyComment = IComment & {
+    post: {
+        id: string;
+        title: string;
+    };
+};
+
+export type INotification = {
+    id: string;
+    content: string;
+    createdAt: string;
+    postTitle: string;
+    href: string;
+};
+
 export type IPost = {
     id: string;
     title: string;

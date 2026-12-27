@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Bell,
   ChevronDown,
   Command,
   LayoutDashboard,
@@ -24,6 +23,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { logout } from "@/service/logout";
 import { NavbarProps } from "@/lib/types";
+import { ReactNode } from "react";
 import { ThemeToggle } from "./theme-toggle";
 
 const navItems = [
@@ -38,7 +38,8 @@ const userMenuItems = [
   { label: "Dashboard", icon: LayoutDashboard, action: "dashboard" },
 ];
 
-export function Navbar({ user }: NavbarProps) {
+// "bell" is a server component, so the layout passes it in as a prop
+export function Navbar({ user, bell }: NavbarProps & { bell?: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
 
@@ -100,7 +101,7 @@ export function Navbar({ user }: NavbarProps) {
           </span>
         </Link>
 
-        {/* Nav Links: mobile-e alada line-e, md theke logo-r pashe */}
+        {/* Nav links: their own row on phones, next to the logo from md up */}
         <nav
           aria-label="Main navigation"
           className="order-last -mx-2 flex w-full items-center gap-1 pb-2 md:order-none md:mx-0 md:w-auto md:flex-1 md:pb-0"
@@ -129,14 +130,7 @@ export function Navbar({ user }: NavbarProps) {
           <ThemeToggle />
           {user.success ? (
             <>
-              <button
-                type="button"
-                aria-label="Notifications"
-                className="relative hidden size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:inline-flex"
-              >
-                <Bell aria-hidden="true" className="size-4.5" />
-                <span className="absolute right-2 top-2 size-1.5 rounded-full bg-primary" />
-              </button>
+              {bell}
 
               <DropdownMenu>
                 <DropdownMenuTrigger className="flex cursor-pointer items-center gap-2 rounded-full p-1 pr-2 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
