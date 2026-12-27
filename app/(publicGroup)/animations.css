@@ -1,12 +1,12 @@
-/* User jodi device-e "reduce motion" on rakhe, tahole kono animation cholbe na */
+/* No animation runs when the visitor has "reduce motion" turned on */
 @media (prefers-reduced-motion: no-preference) {
-  /* 1. Page load: puro page halka kore fade hoye uthe */
+  /* 1. Page load: the whole page fades in */
   .page-enter {
     animation: page-enter 450ms ease-out backwards;
   }
 
-  /* 2. Scroll: section ar card screen-e dhokar shomoy animate hoy.
-     Je browser eta support kore na, sekhane shob normal dekhabe. */
+  /* 2. Scroll: sections and cards animate as they enter the screen.
+     Browsers without support simply show everything as normal. */
   @supports (animation-timeline: view()) {
     .page-enter section {
       animation: rise-in linear both;
@@ -19,6 +19,40 @@
       animation-timeline: view();
       animation-range: entry 0px entry 160px;
     }
+  }
+
+  /* 3. Hero: the news tracks slide without stopping, and pause on hover or keyboard focus */
+  .hero-track {
+    animation: slide-x 60s linear infinite;
+  }
+
+  .hero-track-reverse {
+    animation-direction: reverse;
+  }
+
+  .hero-wall:hover .hero-track,
+  .hero-wall:focus-within .hero-track {
+    animation-play-state: paused;
+  }
+
+  /* Same width as the "lg" breakpoint in Tailwind */
+  @media (min-width: 64rem) {
+    .hero-track {
+      animation-name: slide-y;
+    }
+  }
+}
+
+/* The list is there twice, so -50% is exactly one full copy */
+@keyframes slide-x {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes slide-y {
+  to {
+    transform: translateY(-50%);
   }
 }
 
