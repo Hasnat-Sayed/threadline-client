@@ -5,7 +5,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useUpdateSearchParams } from "@/hooks/useUpdateSearchParams";
-import { TagIcon, XIcon } from "lucide-react";
+import { LoaderCircleIcon, TagIcon, XIcon } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
 
@@ -20,7 +20,7 @@ const DEFAULT_SORT = "createdAt-desc";
 
 export function NewsFilters() {
   const searchParams = useSearchParams();
-  const { updateParams } = useUpdateSearchParams();
+  const { updateParams, isPending } = useUpdateSearchParams();
 
   // Page load-er somoy URL-e ja ache, seta diye state shuru kori
   // (refresh dileo filter hariye jabe na).
@@ -108,6 +108,7 @@ export function NewsFilters() {
       {/* Featured checkbox */}
       <Label className="cursor-pointer whitespace-nowrap">
         <Checkbox
+          className="border-muted-foreground"
           checked={featuredOnly}
           onCheckedChange={(checked) => handleFeaturedChange(checked === true)}
         />
@@ -127,6 +128,13 @@ export function NewsFilters() {
           </option>
         ))}
       </select>
+
+      {isPending && (
+        <LoaderCircleIcon
+          aria-label="Loading"
+          className="size-4 shrink-0 animate-spin text-primary"
+        />
+      )}
 
       {/* Clear button: shudhu kono filter active thaklei dekhabe */}
       {hasActiveFilters && (

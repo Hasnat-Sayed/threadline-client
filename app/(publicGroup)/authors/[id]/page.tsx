@@ -1,6 +1,6 @@
-import { Suspense } from "react";
+import { QuerySuspense } from "@/components/ui/shared/query-suspense";
 import { AuthorNews } from "../../_components/authors/AuthorNews";
-import { NewsSkeleton } from "../../_components/news/NewsSkeleton";
+import { AuthorSkeleton } from "../../_components/authors/AuthorSkeleton";
 
 const AuthorPage = ({
   params,
@@ -11,9 +11,9 @@ const AuthorPage = ({
 }) => {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <Suspense fallback={<NewsSkeleton />}>
+      <QuerySuspense searchParams={searchParams} fallback={<AuthorSkeleton />}>
         <AuthorNews params={params} searchParams={searchParams} />
-      </Suspense>
+      </QuerySuspense>
     </div>
   );
 };

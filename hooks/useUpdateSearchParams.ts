@@ -1,6 +1,7 @@
 "use client"
 
 import { usePathname, useRouter } from "next/navigation";
+import { useTransition } from "react";
 
 
 type ParamUpdates = Record<string, string | null>;
@@ -8,6 +9,8 @@ type ParamUpdates = Record<string, string | null>;
 export function useUpdateSearchParams() {
   const pathname = usePathname();
   const router = useRouter();
+  // isPending stays true until the new page starts to show
+  const [isPending, startTransition] = useTransition();
 
   const updateParams = (updates: ParamUpdates) => {
     const params = new URLSearchParams(window.location.search);
@@ -28,10 +31,12 @@ export function useUpdateSearchParams() {
 
     const queryString = params.toString();
 
-    router.replace(queryString ? `${pathname}?${queryString}` : pathname, {
-      scroll: false, 
+    startTransition(() => {
+      router.replace(queryString ? `${pathname}?${queryString}` : pathname, {
+        scroll: false,
+      });
     });
   };
 
-  return { updateParams };
+  return { updateParams, isPending };
 }

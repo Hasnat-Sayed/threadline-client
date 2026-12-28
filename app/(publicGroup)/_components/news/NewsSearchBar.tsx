@@ -1,14 +1,14 @@
 "use client"
 
 import { Input } from "@/components/ui/input";
-import { SearchIcon } from "lucide-react";
+import { LoaderCircleIcon, SearchIcon } from "lucide-react";
 import { useUpdateSearchParams } from "@/hooks/useUpdateSearchParams";
 import { useSearchParams } from "next/navigation";
 import { useRef } from "react";
 
 export function NewsSearchBar() {
     const searchParams = useSearchParams()
-    const { updateParams } = useUpdateSearchParams()
+    const { updateParams, isPending } = useUpdateSearchParams()
 
     const debouncedReference = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -44,7 +44,13 @@ export function NewsSearchBar() {
 
     return (
         <div className="relative w-full max-w-sm">
-            <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+            <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground">
+                {isPending ? (
+                    <LoaderCircleIcon aria-label="Loading" className="size-4 animate-spin text-primary" />
+                ) : (
+                    <SearchIcon aria-hidden="true" className="size-4" />
+                )}
+            </span>
             <Input
                 defaultValue={searchParams.get("searchTerm") ? searchParams.get("searchTerm")?.toString() : ""}
                 onChange={(e) => handleChange(e.target.value)}

@@ -1,4 +1,5 @@
 import { buttonVariants } from "@/components/ui/button";
+import { LinkSpinner } from "@/components/ui/shared/link-spinner";
 import { IMeta } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
@@ -53,7 +54,7 @@ function buildPageHref(
   return queryString ? `${basePath}?${queryString}` : basePath;
 }
 
-// Server Component: kono hook / "use client" nei, shudhu <Link> diye page bodlay
+// Server Component: no hooks here, it only changes the page with <Link>
 export function NewsPagination({ meta, query, basePath }: NewsPaginationProps) {
   const { page, limit, total, totalPages } = meta;
 
@@ -89,7 +90,9 @@ export function NewsPagination({ meta, query, basePath }: NewsPaginationProps) {
             href={buildPageHref(basePath, query, page - 1)}
             className={buttonVariants({ variant: "outline", size: "sm" })}
           >
-            <ChevronLeftIcon data-icon="inline-start" />
+            <LinkSpinner>
+              <ChevronLeftIcon data-icon="inline-start" />
+            </LinkSpinner>
             Prev
           </Link>
         )}
@@ -110,7 +113,7 @@ export function NewsPagination({ meta, query, basePath }: NewsPaginationProps) {
                 size: "icon-sm",
               })}
             >
-              {item}
+              <LinkSpinner>{item}</LinkSpinner>
             </Link>
           ),
         )}
@@ -130,7 +133,9 @@ export function NewsPagination({ meta, query, basePath }: NewsPaginationProps) {
             className={buttonVariants({ variant: "outline", size: "sm" })}
           >
             Next
-            <ChevronRightIcon data-icon="inline-end" />
+            <LinkSpinner>
+              <ChevronRightIcon data-icon="inline-end" />
+            </LinkSpinner>
           </Link>
         )}
       </div>

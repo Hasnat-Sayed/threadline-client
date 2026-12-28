@@ -78,11 +78,7 @@ export const getPremiumNews = async ({query } : { query?: { [key: string]: strin
 
             Cookie: `accessToken=${accessToken}`
         },
-        cache : "no-cache",
-        next : {
-            revalidate : 60 * 60 * 6,
-            tags : ["premium-posts"]
-        }
+        cache : "no-store" // always load fresh, only subscribers may see this list
     });
 
     const result = await res.json();

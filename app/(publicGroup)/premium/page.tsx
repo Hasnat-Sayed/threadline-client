@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { QuerySuspense } from "@/components/ui/shared/query-suspense";
 import { NewsSkeleton } from "../_components/news/NewsSkeleton";
 import { PremiumNewsList } from "../_components/news/PremiumNewsList";
 import { NewsSearchBar } from "../_components/news/NewsSearchBar";
@@ -23,9 +23,9 @@ const PremiumPage = async ({
         <NewsSearchBar></NewsSearchBar>
       </div>
       <NewsFilters />
-      <Suspense fallback={<NewsSkeleton />}>
+      <QuerySuspense searchParams={searchParams} fallback={<NewsSkeleton />}>
         <PremiumNewsList searchParams={searchParams}/>
-      </Suspense>
+      </QuerySuspense>
     </div>
   );
 };
