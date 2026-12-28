@@ -1,18 +1,19 @@
 "use client"
 
 import { formatDate } from "@/lib/formatDate";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { IComment } from "@/lib/types";
 import { PencilIcon } from "lucide-react";
-import { useState, useTransition } from "react";
+import { ReactNode, useState, useTransition } from "react";
 import { toast } from "sonner";
 import { updateComment } from "../../_actions/commentActions";
 import { DeleteCommentButton } from "./DeleteCommentButton";
 
 type CommentItemProps = {
   comment: IComment;
-  authorLabel: string;
+  authorLabel: ReactNode;
   isMine: boolean;
 };
 
@@ -41,6 +42,11 @@ export function CommentItem({ comment, authorLabel, isMine }: CommentItemProps) 
           <span className="ml-2 text-xs font-normal text-muted-foreground">
             {formatDate(comment.createdAt)}
           </span>
+          {comment.status === "REJECT" && (
+            <Badge variant="destructive" className="ml-2">
+              Hidden by admin
+            </Badge>
+          )}
         </p>
         {isMine && !editing && (
           <div className="flex items-center">
