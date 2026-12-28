@@ -9,15 +9,15 @@ import { PremiumSection } from "./_components/home/PremiumSection";
 import { SiteStats } from "./_components/home/SiteStats";
 import { TopicSpotlight } from "./_components/home/TopicSpotlight";
 import { TopStorySection } from "./_components/home/TopStorySection";
-import { NewsSkeleton } from "./_components/news/NewsSkeleton";
+import { TopStorySkeleton } from "./_components/home/TopStorySkeleton";
 
 export default function HomePage() {
   return (
     <div className="mx-auto max-w-7xl space-y-20 px-4 py-16 sm:px-6 lg:px-8">
       <HeroSection />
 
-      {/* Protita section alada Suspense-e, tai ekta slow holeo baki gulo age dekha jay */}
-      <Suspense fallback={<NewsSkeleton />}>
+      {/* Each section has its own Suspense, so a slow one never blocks the others */}
+      <Suspense fallback={<TopStorySkeleton />}>
         <TopStorySection />
       </Suspense>
       <Suspense>

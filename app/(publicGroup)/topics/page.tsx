@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { TopicList } from "../_components/topics/TopicList";
+import { TopicsSkeleton } from "../_components/topics/TopicsSkeleton";
 
 export const metadata = { title: "Topics" };
 
@@ -12,9 +13,7 @@ const TopicsPage = () => {
           Pick a topic to see every public story about it.
         </p>
       </div>
-      <Suspense
-        fallback={<div className="h-48 animate-pulse rounded-2xl bg-muted" />}
-      >
+      <Suspense fallback={<TopicsSkeleton />}>
         <TopicList />
       </Suspense>
     </div>
