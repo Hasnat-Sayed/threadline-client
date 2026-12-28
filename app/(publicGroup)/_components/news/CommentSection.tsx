@@ -8,9 +8,12 @@ import { CommentItem } from "./CommentItem";
 export async function CommentSection({ post }: { post: IPost }) {
   const user = await getMe();
   const userId = user.success ? user.data?.profile?.id : undefined;
-  const comments = post.comments ?? [];
+  // The premium API also sends rejected comments, so hide them here
+  const comments = (post.comments ?? []).filter(
+    (comment) => comment.status === "APPROVED",
+  );
 
-  // Backend comment-er shathe author-er naam dey na, shudhu authorId dey
+  // The backend sends only the authorId with a comment, not the name
   const getAuthorLabel = (authorId: string) => {
     if (authorId === userId) return "You";
     if (authorId === post.authorId) return post.author?.name ?? "Author";

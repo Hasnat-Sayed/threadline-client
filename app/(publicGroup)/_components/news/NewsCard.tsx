@@ -12,11 +12,15 @@ type NewsCardProps = {
 }
 
 export function NewsCard({ post }: NewsCardProps) {
-    const commentCount = post._count?.comments ?? post.comments?.length ?? 0;
+    // Rejected comments are hidden from readers, so they are not counted
+    const commentCount =
+      post.comments?.filter((comment) => comment.status === "APPROVED").length ??
+      post._count?.comments ??
+      0;
     const href = post.isPremium ? `/premium/${post.id}` : `/news/${post.id}`;
 
     return (
-      // relative + title link-er after:inset-0 => puro card tai clickable
+      // relative + the link's after:inset-0 make the whole card clickable
       <Card className="group relative h-full gap-4 overflow-hidden pt-0 transition-shadow hover:shadow-md">
         <NewsThumbnail src={post.thumbnail} alt={post.title} />
         <CardHeader>

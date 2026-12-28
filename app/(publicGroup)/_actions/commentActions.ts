@@ -10,7 +10,7 @@ export type CommentState = {
 
 const sendCommentRequest = async (path : string, method : "POST" | "PATCH" | "DELETE", body? : Record<string, string>) : Promise<CommentState> => {
     try {
-        // Login na thakle isAccessTokenExist() error throw kore
+        // Throws an error when nobody is logged in
         const accessToken = await isAccessTokenExist()
 
         const res = await fetch(`${process.env.BACKEND_API_URL}/api/comments${path}`, {
@@ -25,7 +25,7 @@ const sendCommentRequest = async (path : string, method : "POST" | "PATCH" | "DE
         const result = await res.json();
 
         if(result.success){
-            refresh() // page-er comment list notun kore ane
+            refresh() // loads the page's comment list again
         }
 
         return { success : Boolean(result.success), message : result.message }
@@ -56,4 +56,9 @@ export const updateComment = async (commentId : string, formData : FormData) => 
 
 export const deleteComment = async (commentId : string) => {
     return sendCommentRequest(`/${encodeURIComponent(commentId)}`, "DELETE")
+}
+
+// Only works for an ADMIN, the backend checks the role
+export const moderateComment = async (commentId : string, status : "APPROVED" | "REJECT") => {
+    return sendCommentRequest(`/${encodeURIComponent(commentId)}/moderate`, "PATCH", { status })
 }
