@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { DashboardSkeleton } from "../_components/DashboardSkeleton";
+import { AdminDashboardSkeleton } from "../_components/AdminDashboardSkeleton";
 import { AdminOverview } from "../_components/AdminOverview";
 
 export const metadata = { title: "Admin Dashboard" };
@@ -12,7 +12,7 @@ const AdminDashboardPage = () => {
         <p className="text-sm text-muted-foreground">Posts, views and comments across the whole site.</p>
       </div>
 
-      <Suspense fallback={<DashboardSkeleton />}>
+      <Suspense fallback={<AdminDashboardSkeleton />}>
         <AdminOverview />
       </Suspense>
     </div>
