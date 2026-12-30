@@ -5,6 +5,8 @@ import { getPublicNews } from "../../_actions/getPublicNews";
 import { NewsThumbnail } from "../news/NewsThumbnail";
 
 const MIN_POSTS = 4;
+// Tiles needed in one list to fill the widest screen
+const MIN_TILES = 5;
 
 function NewsTile({ post, isCopy }: { post: IPost; isCopy: boolean }) {
   return (
@@ -25,8 +27,9 @@ function NewsTile({ post, isCopy }: { post: IPost; isCopy: boolean }) {
   );
 }
 
-// One moving track. The list is rendered twice, so when the first copy has
-// moved away the second one is already in its place and the loop has no jump.
+// One moving track. The list is rendered an even number of times and the track
+// moves by half, so the second half lands exactly where the first one was.
+// With only a few posts it takes more copies to fill the screen.
 function NewsTrack({
   posts,
   reverse = false,
@@ -34,6 +37,8 @@ function NewsTrack({
   posts: IPost[];
   reverse?: boolean;
 }) {
+  const copies = 2 * Math.ceil(MIN_TILES / posts.length);
+
   return (
     <div
       className={cn(
@@ -41,14 +46,14 @@ function NewsTrack({
         reverse && "hero-track-reverse",
       )}
     >
-      {[false, true].map((isCopy) => (
+      {Array.from({ length: copies }).map((_, copy) => (
         <ul
-          key={String(isCopy)}
-          aria-hidden={isCopy || undefined}
+          key={copy}
+          aria-hidden={copy > 0 || undefined}
           className="flex shrink-0 gap-4 pr-4 lg:flex-col lg:pr-0 lg:pb-4"
         >
           {posts.map((post) => (
-            <NewsTile key={post.id} post={post} isCopy={isCopy} />
+            <NewsTile key={post.id} post={post} isCopy={copy > 0} />
           ))}
         </ul>
       ))}
