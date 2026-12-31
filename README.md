@@ -8,6 +8,7 @@ Built with **Next.js 16** (App Router), **React 19**, **TypeScript** and **Tailw
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 
+🌐 **Live site:** [threadline-neon.vercel.app](https://threadline-neon.vercel.app)  
 🔌 **Backend:** [threadline-server](https://github.com/Hasnat-Sayed/threadline-server) (Express, Prisma, PostgreSQL)
 
 | Home, dark theme | News, light theme |
