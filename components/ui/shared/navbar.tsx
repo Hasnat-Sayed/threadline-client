@@ -90,14 +90,14 @@ export function Navbar({ user, bell }: NavbarProps & { bell?: ReactNode }) {
         {/* Logo */}
         <Link
           href="/"
-          aria-label="NextJs Press home"
+          aria-label="Threadline home"
           className="flex h-16 shrink-0 items-center gap-2.5"
         >
           <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <Command aria-hidden="true" className="size-4" />
           </span>
           <span className="text-[15px] font-semibold tracking-tight">
-            NextJs Press
+            Threadline
           </span>
         </Link>
 

@@ -62,7 +62,7 @@ export function Footer() {
               <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                 <Command aria-hidden="true" className="size-4" />
               </span>
-              <span className="font-semibold tracking-tight">NextJs Press</span>
+              <span className="font-semibold tracking-tight">Threadline</span>
             </Link>
             <p className="max-w-xs text-sm text-muted-foreground">
               A news site where anyone can read, and every member can publish
@@ -78,7 +78,7 @@ export function Footer() {
         </div>
 
         <p className="border-t py-6 text-sm text-muted-foreground">
-          © 2026 NextJs Press
+          © 2026 Threadline
         </p>
       </div>
     </footer>

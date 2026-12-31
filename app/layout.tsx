@@ -10,8 +10,8 @@ const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
   title: {
-    default: "NextJs Press",
-    template: "%s | NextJs Press",
+    default: "Threadline",
+    template: "%s | Threadline",
   },
   description: "Read the news, write your own posts, and go premium.",
 };

@@ -27,10 +27,10 @@ const AboutPage = () => {
     <div className="mx-auto max-w-4xl space-y-12 px-4 py-16 sm:px-6 lg:px-8">
       <div className="max-w-2xl space-y-4">
         <h1 className="text-4xl font-semibold tracking-tight">
-          About NextJs Press
+          About Threadline
         </h1>
         <p className="text-lg text-muted-foreground">
-          NextJs Press is a news and blogging site where anyone can read, and
+          Threadline is a news and blogging site where anyone can read, and
           any member can publish.
         </p>
       </div>
